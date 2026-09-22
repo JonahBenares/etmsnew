@@ -41,60 +41,63 @@ class Repair extends CI_Controller {
     public function repair_list(){  
         $this->load->view('template/header');
         $this->load->view('template/navbar',$this->dropdown);
+
         //$row_avail=$this->super_model->count_custom_where("et_head", "accountability_id=0");
-        $row_avail=$this->super_model->select_all_order_by("et_head",'et_id','ASC');
+        $row_avail = $this->super_model->select_all_order_by("et_head",'et_id','ASC');
         //foreach($this->super_model->select_custom_where("et_head", "accountability_id=0") AS $check){
         foreach($this->super_model->select_all_order_by("et_head",'et_id','ASC') AS $check){
-            $data['available_qty']=$this->super_model->count_custom_where("et_details", "damage='0' AND et_id = '$check->et_id'");           
+            $data['available_qty'] = $this->super_model->count_custom_where("et_details", "damage='0' AND et_id = '$check->et_id'");
         }
-        $data['damage_qty']=$this->super_model->count_custom_where("et_details", "damage='1'");
+        $data['damage_qty'] = $this->super_model->count_custom_where("et_details", "damage='1'");
         $data['new_accountability'] = $this->super_model->select_all_order_by("employees", "employee_name", "ASC");
-        if($row_avail!=0){
-            //foreach($this->super_model->select_custom_where('et_head', 'accountability_id=0') AS $et){
+        $data['damage'] = array();
+        if($row_avail != 0){
+             //foreach($this->super_model->select_custom_where('et_head', 'accountability_id=0') AS $et){
             foreach($this->super_model->select_all_order_by("et_head",'et_id','ASC') AS $et){
-                foreach($this->super_model->select_custom_where("et_details", "damage='1' AND et_id ='$et->et_id'") AS $det){
-                    $item =$this->super_model->select_column_where("et_head", "et_desc", "et_id", $det->et_id);
-                    $category =$this->super_model->select_column_where("category", "category_name", "category_id", $et->category_id);
-                    $subcat =$this->super_model->select_column_where("subcategory", "subcat_name", "subcat_id", $et->subcat_id);
-                    $qty =$this->super_model->select_column_where("et_head", "qty", "et_id", $det->et_id);
-                    $empid =$this->super_model->select_column_where("et_head", "accountability_id", "et_id", $det->et_id);
-                    $repair =$this->super_model->select_column_where("repair_details", "assessment", "ed_id", $det->ed_id);
-                    $accountable = $this->super_model->select_column_where("employees", "employee_name", "employee_id", $det->et_id);
-                    $damage_id   = null;
-                    $count_ed_id = 0;
-                    foreach($this->super_model->select_custom_where("damage_info","ed_id='$det->ed_id' ORDER BY ed_id DESC") AS $dam){
-                        $damage_id =$dam->damage_id;
-                        $count_ed_id = $this->super_model->count_rows_where("damage_info","ed_id",$dam->ed_id);
+                $details = $this->super_model->select_custom_where("et_details", "damage='1' AND et_id ='$et->et_id'");
+                foreach($details AS $det){
+                    $damage_info = $this->super_model->select_custom_where("damage_info", "ed_id='$det->ed_id' ORDER BY damage_id ASC");
+                    if(!empty($damage_info)){
+                        foreach($damage_info AS $dam){
+                            $item = $this->super_model->select_column_where("et_head", "et_desc", "et_id", $det->et_id);
+                            $category = $this->super_model->select_column_where("category", "category_name", "category_id", $et->category_id);
+                            $subcat = $this->super_model->select_column_where("subcategory", "subcat_name", "subcat_id", $et->subcat_id);
+                            $qty = $this->super_model->select_column_where("et_head", "qty", "et_id", $det->et_id);
+                            $empid = $this->super_model->select_column_where("et_head", "accountability_id", "et_id", $det->et_id);
+                            $repair = $this->super_model->select_column_where("repair_details", "assessment", "ed_id", $det->ed_id);
+                            $accountable_id = $dam->accountable;
+                            $accountable = $this->super_model->select_column_where("employees", "employee_name", "employee_id", $accountable_id);
+                            $count_ed_id = $this->super_model->count_rows_where("damage_info", "ed_id", $det->ed_id);
+
+                            $data['damage'][] = array(
+                                'damage_id' => $dam->damage_id,
+                                'ed_id' => $det->ed_id,
+                                'et_id' => $det->et_id,
+                                'empid' => $empid,
+                                'damaged' => $det->damage,
+                                'beyond_repair' => $det->beyond_repair,
+                                'repair' => $repair,
+                                'asset_control' => $det->asset_control_no,
+                                'acquisition_date' => $det->acquisition_date,
+                                'serial_no' => $det->serial_no,
+                                'model' => $det->model,
+                                'et_desc' => $item,
+                                'category' => $category,
+                                'subcat' => $subcat,
+                                'qty' => $qty,
+                                'brand' => $det->brand,
+                                'accountable_id' => $accountable_id,
+                                'accountable' => $accountable,
+                                'accountability' => $dam->accountability,
+                                'date_incident'=>$dam->incident_date,
+                                'count_ed_id' => $count_ed_id,
+                            );
+                        }
+                    }else{
+                        continue;
                     }
-                    $accountable_id = $this->super_model->select_column_where("damage_info","accountable","ed_id",$det->ed_id);
-                    $accountable = $this->super_model->select_column_where("employees","employee_name","employee_id",$accountable_id);
-                    $accountability = $this->super_model->select_column_where("damage_info","accountability","ed_id",$det->ed_id);
-                    $data['damage'][] = array(
-                        'damage_id'=>$damage_id,
-                        'ed_id'=>$det->ed_id,
-                        'empid'=>$empid,
-                        'damaged'=>$det->damage,
-                        'beyond_repair'=>$det->beyond_repair,
-                        'repair'=>$repair,
-                        'asset_control'=>$det->asset_control_no,
-                        'acquisition_date'=>$det->acquisition_date,
-                        'serial_no'=>$det->serial_no,
-                        'model'=>$det->model,
-                        'et_desc'=>$item,
-                        'category'=>$category,
-                        'accountable'=>$accountable,
-                        'subcat'=>$subcat,
-                        'qty'=>$qty,
-                        'brand'=>$det->brand,
-                        'count_ed_id'=>$count_ed_id,
-                        'accountable_id'=>$accountable_id,
-                        'accountable'=>$accountable,
-                        'accountability'=>$accountability,
-                    );
                 }
             }
-        }else {
-            $data['damage'] = array();
         }
         $this->load->view('repair/repair_list',$data);
         $this->load->view('template/footer');
