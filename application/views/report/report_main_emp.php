@@ -88,20 +88,20 @@
                                     <td>
                                         <div class="btn-group">
                                             
-                                            <a href="<?php echo base_url(); ?>report/report_history/<?php echo $emp['employee_id']?>" class="btn text-white btn-secondary-alt item btn-sm" data-toggle="tooltip" data-placement="top"   title="View Overall Items"><span class="fa fa-eye"></span></a>
+                                            <!-- <a href="<?php echo base_url(); ?>report/report_history/<?php echo $emp['employee_id']?>" class="btn text-white btn-secondary-alt item btn-sm" data-toggle="tooltip" data-placement="top"   title="View Overall Items"><span class="fa fa-eye"></span></a> -->
 
                                             <a href="<?php echo base_url(); ?>report/report_sub/<?php echo $emp['employee_id']?>" class="btn text-white btn-warning-alt item btn-sm" data-toggle="tooltip" data-placement="top"   title="View Current Items"><span class="fa fa-eye"></span></a>
 
 
-                                            <?php if($_SESSION['usertype'] == 1){ ?>
+                                            <!-- <?php if($_SESSION['usertype'] == 1){ ?>
                                             <a href="<?php echo base_url(); ?>report/multi_return/<?php echo $emp['employee_id']?>" class="btn btn-success-alt item btn-sm" data-toggle="tooltip" data-placement="top" title="Multiple Return">
                                                 <i class="fa fa-dedent"></i>
                                             </a>
-                                            <?php } ?>
+                                            <?php } ?> -->
                                             <!-- <a href="<?php echo base_url(); ?>report/multi_transfer/<?php echo $emp['employee_id']?>" class="btn text-white btn-warning item btn-sm" data-toggle="tooltip" data-placement="top" title="Multiple Transfer">
                                                 <i class="fa fa-indent"></i>
                                             </a> -->
-                                            <a href="<?php echo base_url(); ?>report/seaaf_report/<?php echo $emp['employee_id']?>" class="btn text-white btn-info-alt item btn-sm" data-toggle="tooltip" data-placement="top"   title="Summary of Employee's Asset Accountability Form"><span class="fa fa-print"></span></a>
+                                            <!-- <a href="<?php echo base_url(); ?>report/seaaf_report/<?php echo $emp['employee_id']?>" class="btn text-white btn-info-alt item btn-sm" data-toggle="tooltip" data-placement="top"   title="Summary of Employee's Asset Accountability Form"><span class="fa fa-print"></span></a> -->
                                                  
                                             
                                         </div>
