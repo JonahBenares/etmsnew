@@ -152,9 +152,9 @@
                                     <span class="fa fa-dedent"></span></a>
                                 <a href="<?php echo base_url(); ?>report/return_report/<?php echo $id;?>" class="btn btn-success-alt btn-sm" data-toggle="tooltip" data-placement="top" title='Return Report'>
                                     <span class="fa fa-clipboard"></span></a>
-                                <a href="<?php echo base_url(); ?>report/seaaf_report/<?php echo $id;?>" class="btn btn-info-alt btn-sm" data-toggle="tooltip" data-placement="top" title="Print">
+                                <a href="<?php echo base_url(); ?>report/seaaf_report/<?php echo $id;?>" class="btn btn-info-alt btn-sm" data-toggle="tooltip" data-placement="top" title="Summary of Employees's Asset Accountability Form">
                                     <span class="fa fa-print"></span></a>
-                                <a href="<?php echo base_url(); ?>report/seaaf_report_status/<?php echo $id;?>" class="btn btn-secondary-alt btn-sm" data-toggle="tooltip" data-placement="top" title="Print with status">
+                                <a href="<?php echo base_url(); ?>report/seaaf_report_status/<?php echo $id;?>" class="btn btn-secondary-alt btn-sm" data-toggle="tooltip" data-placement="top" title="Asset Clearance Form">
                                     <span class="fa fa-print"></span></a>
                             </div>
                         </h4>
