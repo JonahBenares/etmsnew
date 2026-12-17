@@ -94,7 +94,7 @@
                             <div class="row">
                                 <div class="col-lg-6">
                                     <div class="form-group m-b-10">
-                                        <input name="acn[]" type="text" class="form-control form-alt  cc-exp" value = "<?php echo ($d['asset_control_no']) ? $d['asset_control_no'] : $prefix."-".$location."-".$asset;?>" style = "pointer-events:none;" readonly>
+                                        <input name="acn[]" type="text" class="form-control form-alt  cc-exp" value = "<?php echo ($d['asset_control_no']) ? $d['asset_control_no'] : $prefix."-".$location."-".$asset;?>" readonly onclick="this.select();">
                                         <label for="" class="control-label mb-1">Asset Control Number:</label>
                                     </div>
                                 </div>     
